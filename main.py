@@ -54,14 +54,12 @@ def block_user(user_id: int):
 async def start(message: types.Message, state: FSMContext):
     user_id = message.from_user.id
     
-    # Проверяем, заблокирован ли пользователь
     if is_blocked(user_id):
         await message.answer(
             random.choice([
                 "🌸 *Ты и так красотка!* 😊\nЗачем тебе опять слушать это от бота? 💕",
                 "😏 *Нет, теперь давай пиши в лс!* 💬\n@kuqox",
-                "💖 *Ты уже всё знаешь...* 😘\nНе надо повторять!",
-                "🌺 *Хватит!* 😄\nЛучше напиши @kuqox в личку!"
+                "💖 *Ты уже всё знаешь...* 😘\nНе надо повторять!"
             ]),
             parse_mode="Markdown",
             reply_markup=blocked_keyboard()
@@ -70,19 +68,19 @@ async def start(message: types.Message, state: FSMContext):
     
     await state.clear()
     
-    await message.answer(
+    msg = await message.answer(
         "🌸 *Привет, что ты сюда зашла то?* 😏",
         parse_mode="Markdown"
     )
+    await asyncio.sleep(3)
+    await msg.delete()  # ✅ УДАЛЯЕТСЯ
     
-    await asyncio.sleep(1.5)
-    
-    await message.answer(
-        "🌝 *Ладно, я шучу!* 🤭\n\n"
-        "Жми кнопку 👇",
+    msg = await message.answer(
+        "🌝 *Ладно, я шучу!* 🤭\n\nЖми кнопку 👇",
         parse_mode="Markdown",
         reply_markup=start_button()
     )
+    # ЭТО НЕ УДАЛЯЕТСЯ — там кнопка
 
 
 # ==================== НАЧАЛО ====================
@@ -101,23 +99,23 @@ async def start_bot(callback: types.CallbackQuery):
         await callback.answer()
         return
     
-    await callback.message.delete()
+    await callback.message.delete()  # ✅ УДАЛЯЕТСЯ (кнопка "Начать")
     
-    await callback.message.answer(
-        "💖 *Ты самая красивая...* 😳\n\n"
-        "🌺 *Ты вообще модель, ебать!* 😍",
+    msg = await callback.message.answer(
+        "💖 *Ты самая красивая...* 😳\n\n🌺 *Ты вообще модель, ебать!* 😍",
         parse_mode="Markdown"
     )
+    await asyncio.sleep(3)
+    await msg.delete()  # ✅ УДАЛЯЕТСЯ
     
-    await asyncio.sleep(1.5)
-    
-    await callback.message.answer(
+    msg = await callback.message.answer(
         "🌸 *Хочешь узнать, на кого ты похожа?* 👀",
         parse_mode="Markdown",
         reply_markup=InlineKeyboardMarkup(inline_keyboard=[
             [InlineKeyboardButton(text="💗 УЗНАТЬ", callback_data="know", style="primary")]
         ])
     )
+    # ЭТО НЕ УДАЛЯЕТСЯ — там кнопка
     await callback.answer()
 
 
@@ -133,94 +131,154 @@ async def know(callback: types.CallbackQuery):
         await callback.answer()
         return
     
-    await callback.message.edit_text(
+    await callback.message.delete()  # ✅ УДАЛЯЕТСЯ (кнопка "УЗНАТЬ")
+    
+    msgs = []
+    
+    msg = await callback.message.answer(
         "🌺 *Ты похожа на красивую и самую самую милую девушку...* 😳💕",
         parse_mode="Markdown"
     )
+    msgs.append(msg)
+    await asyncio.sleep(3)
+    for m in msgs:
+        try:
+            await m.delete()  # ✅ УДАЛЯЕТСЯ
+        except:
+            pass
+    msgs.clear()
     
-    await asyncio.sleep(1.5)
-    
-    await callback.message.answer(
+    msg = await callback.message.answer(
         "💗 *Почему твоя улыбка такая красивая?* 😊✨",
         parse_mode="Markdown"
     )
+    msgs.append(msg)
+    await asyncio.sleep(3)
+    for m in msgs:
+        try:
+            await m.delete()  # ✅ УДАЛЯЕТСЯ
+        except:
+            pass
+    msgs.clear()
     
-    await asyncio.sleep(1.5)
-    
-    await callback.message.answer(
-        "⭐ *Представь, если бы ты была звездой...*\n"
-        "Как бы мне тяжело было до тебя достать... 😩💫",
+    msg = await callback.message.answer(
+        "⭐ *Представь, если бы ты была звездой...*\nКак бы мне тяжело было до тебя достать... 😩💫",
         parse_mode="Markdown"
     )
+    msgs.append(msg)
+    await asyncio.sleep(3)
+    for m in msgs:
+        try:
+            await m.delete()  # ✅ УДАЛЯЕТСЯ
+        except:
+            pass
+    msgs.clear()
     
-    await asyncio.sleep(1.5)
-    
-    await callback.message.answer(
-        "🌠 *Хотя не-не-не!* 😤\n"
-        "Ради тебя я бы *достал*! 🚀💪",
+    msg = await callback.message.answer(
+        "🌠 *Хотя не-не-не!* 😤\nРади тебя я бы *достал*! 🚀💪",
         parse_mode="Markdown"
     )
+    msgs.append(msg)
+    await asyncio.sleep(3)
+    for m in msgs:
+        try:
+            await m.delete()  # ✅ УДАЛЯЕТСЯ
+        except:
+            pass
+    msgs.clear()
     
-    await asyncio.sleep(1.5)
-    
-    await callback.message.answer(
-        "🌌 *Давай представим, что ты далеко в космосе...*\n"
-        "🌍 *А я на земле...* 💫",
+    msg = await callback.message.answer(
+        "🌌 *Давай представим, что ты далеко в космосе...*\n🌍 *А я на земле...* 💫",
         parse_mode="Markdown"
     )
+    msgs.append(msg)
+    await asyncio.sleep(3)
+    for m in msgs:
+        try:
+            await m.delete()  # ✅ УДАЛЯЕТСЯ
+        except:
+            pass
+    msgs.clear()
     
-    await asyncio.sleep(1.5)
-    
-    await callback.message.answer(
+    msg = await callback.message.answer(
         "😏 *Что смущаешься?* 🥰",
         parse_mode="Markdown"
     )
+    # ❌ НЕ УДАЛЯЕТСЯ (ты сказала не удалять)
     
-    await asyncio.sleep(1.5)
+    await asyncio.sleep(3)
     
-    await callback.message.answer(
-        "😊 *Я уже вижу твою улыбку...* 💕\n\n"
-        "👀 *А ну покажи ширее улыбку!* 😁✨",
+    msg = await callback.message.answer(
+        "😊 *Я уже вижу твою улыбку...* 💕\n\n👀 *А ну покажи ширее улыбку!* 😁✨",
         parse_mode="Markdown"
     )
+    msgs.append(msg)
+    await asyncio.sleep(3)
+    for m in msgs:
+        try:
+            await m.delete()  # ✅ УДАЛЯЕТСЯ через 2 сек (я сделал 3)
+        except:
+            pass
+    msgs.clear()
     
-    await asyncio.sleep(2)
-    
-    await callback.message.answer(
-        "🤖 *Ну и зачем ты мне показываешь?*\n"
-        "Я же робот! 🤖😂",
+    msg = await callback.message.answer(
+        "🤖 *Ну и зачем ты мне показываешь?*\nЯ же робот! 🤖😂",
         parse_mode="Markdown"
     )
+    msgs.append(msg)
+    await asyncio.sleep(3)
+    for m in msgs:
+        try:
+            await m.delete()  # ✅ УДАЛЯЕТСЯ
+        except:
+            pass
+    msgs.clear()
     
-    await asyncio.sleep(1.5)
-    
-    await callback.message.answer(
+    msg = await callback.message.answer(
         "😅 *Ладно, в любом случае я действую по скрипту...* 📜🤖",
         parse_mode="Markdown"
     )
+    msgs.append(msg)
+    await asyncio.sleep(3)
+    for m in msgs:
+        try:
+            await m.delete()  # ✅ УДАЛЯЕТСЯ
+        except:
+            pass
+    msgs.clear()
     
-    await asyncio.sleep(1.5)
-    
-    await callback.message.answer(
-        "💗 *Нравится такой бот?* 😊\n\n"
-        "👨‍💻 *Его сделал @kuqox* 🚀",
+    msg = await callback.message.answer(
+        "💗 *Нравится такой бот?* 😊\n\n👨‍💻 *Его сделал @kuqox* 🚀",
         parse_mode="Markdown"
     )
+    msgs.append(msg)
+    await asyncio.sleep(3)
+    for m in msgs:
+        try:
+            await m.delete()  # ✅ УДАЛЯЕТСЯ
+        except:
+            pass
+    msgs.clear()
     
-    await asyncio.sleep(1.5)
-    
-    await callback.message.answer(
+    msg = await callback.message.answer(
         "🤔 *Ну этот... как его зовут там...* 🤔💭",
         parse_mode="Markdown"
     )
+    msgs.append(msg)
+    await asyncio.sleep(3)
+    for m in msgs:
+        try:
+            await m.delete()  # ✅ УДАЛЯЕТСЯ
+        except:
+            pass
+    msgs.clear()
     
-    await asyncio.sleep(1.5)
-    
-    await callback.message.answer(
+    msg = await callback.message.answer(
         "🧐 *Наверное... Никита?* 🤔",
         parse_mode="Markdown",
         reply_markup=name_confirm_buttons()
     )
+    # ❌ НЕ УДАЛЯЕТСЯ — там кнопки
     await callback.answer()
 
 
@@ -228,49 +286,44 @@ async def know(callback: types.CallbackQuery):
 @dp.callback_query(F.data == "name_yes")
 async def name_yes(callback: types.CallbackQuery):
     user_id = callback.from_user.id
-    
-    # БЛОКИРУЕМ ПОЛЬЗОВАТЕЛЯ
     block_user(user_id)
     
-    await callback.message.edit_text(
-        "😎 *Я так и знал!* 😏💪\n\n"
-        "💕 *Ладно, красотка, спасибо за выделенное время...* 💖\n"
-        "😘 *Сердечко тебе!* ❤️",
+    await callback.message.delete()  # ✅ УДАЛЯЕТСЯ (кнопки Да/Нет)
+    
+    msg = await callback.message.answer(
+        "😎 *Я так и знал!* 😏💪\n\n💕 *Ладно, красотка, спасибо за выделенное время...* 💖\n😘 *Сердечко тебе!* ❤️",
         parse_mode="Markdown"
     )
+    await asyncio.sleep(3)
+    await msg.delete()  # ✅ УДАЛЯЕТСЯ
     
-    await asyncio.sleep(1.5)
-    
-    await callback.message.answer(
+    msg = await callback.message.answer(
         "😤 *ТЕБЕ НЕДОСТАТОЧНО????* 😡",
         parse_mode="Markdown"
     )
+    await asyncio.sleep(3)
+    await msg.delete()  # ✅ УДАЛЯЕТСЯ
     
-    await asyncio.sleep(1.5)
-    
-    await callback.message.answer(
+    msg = await callback.message.answer(
         "🙄 *Бля, давай лучше ты напишешь этому...* ✍️",
         parse_mode="Markdown"
     )
+    await asyncio.sleep(3)
+    await msg.delete()  # ✅ УДАЛЯЕТСЯ
     
-    await asyncio.sleep(1.5)
-    
-    await callback.message.answer(
+    msg = await callback.message.answer(
         "🤔 *Как его зовут то...* 🤔💭",
         parse_mode="Markdown"
     )
+    await asyncio.sleep(3)
+    await msg.delete()  # ✅ УДАЛЯЕТСЯ
     
-    await asyncio.sleep(1.5)
-    
-    await callback.message.answer(
-        "😎 *Никита же!* 😏\n\n"
-        "💬 *Вот ему и пиши!* 👇",
+    msg = await callback.message.answer(
+        "😎 *Никита же!* 😏\n\n💬 *Вот ему и пиши!* 👇",
         parse_mode="Markdown",
         reply_markup=blocked_keyboard()
     )
-    
-    # Дополнительное сообщение, если пользователь попытается что-то сделать
-    await asyncio.sleep(0.5)
+    # ❌ НЕ УДАЛЯЕТСЯ — там кнопка
     
     await callback.answer()
 
@@ -287,12 +340,14 @@ async def name_no(callback: types.CallbackQuery):
         await callback.answer()
         return
     
-    await callback.message.edit_text(
-        "🤔 *А кто тогда?* 😏\n\n"
-        "🧐 *Наверное... Никита?* 🤔💭",
+    await callback.message.delete()  # ✅ УДАЛЯЕТСЯ (кнопки Да/Нет)
+    
+    msg = await callback.message.answer(
+        "🤔 *А кто тогда?* 😏\n\n🧐 *Наверное... Никита?* 🤔💭",
         parse_mode="Markdown",
         reply_markup=name_confirm_buttons()
     )
+    # ❌ НЕ УДАЛЯЕТСЯ — там кнопки
     await callback.answer()
 
 
@@ -306,8 +361,7 @@ async def unknown(message: types.Message):
             random.choice([
                 "🌸 *Ты и так красотка!* 😊\nЗачем тебе опять слушать это от бота? 💕",
                 "😏 *Нет, теперь давай пиши в лс!* 💬\n@kuqox",
-                "💖 *Ты уже всё знаешь...* 😘\nНе надо повторять!",
-                "🌺 *Хватит!* 😄\nЛучше напиши @kuqox в личку!"
+                "💖 *Ты уже всё знаешь...* 😘\nНе надо повторять!"
             ]),
             parse_mode="Markdown",
             reply_markup=blocked_keyboard()
